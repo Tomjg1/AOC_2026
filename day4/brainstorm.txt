@@ -1,0 +1,88 @@
+brute force?
+
+-- expensive
+
+DaC
+
+?rr???
+
+?r -> r
+ r -> r
+?? -> ?
+ ? -> ?
+rr -> r
+?? -> ?
+r? -> r
+
+// works
+
+y???oogr
+
+// fails
+
+To repeat the first character must occur again
+
+e.g. y???yogr
+
+? find "patterns" where patterns are repeating characters
+? patterns must have the same "stride" where stride is the length of the pattern
+
+! we can treat trailing spots as a wildcard
+
+! we can estimate the stride by finding the first occurance of the first character
+
+y???yogry
+^   ^   ^
+stride = 4
+
+y??? yogr y???
+
+yogryogryogr
+yogr
+
+? How do we handle wildcards 
+
+! treat wildcards as anything
+
+y???yogry
+^^^^^   ^
+
+? find possible strides O(1)
+
+found strides:
+1
+2
+3
+4
+5
+9
+
+determine which stride creates the smallest pattern
+
+start with smallest stride
+
+stride 1: y
+
+y ? ? ? y o g r y
+y y y y y X
+
+stride 2: y?
+
+y? ?? yo gr y?
+y? y? yo X
+
+! when init pattern contains a wildcard 
+we can reform the pattern when we find a more constrained value
+e.g. y? -> yo
+
+stride 3: y??
+
+y?? ?yo gry
+y?? yyo X
+
+stride 4:
+
+y??? yogr y???
+y??? yogr yogr
+
+-- smallest stride found!
